@@ -66,7 +66,7 @@ def mention(moyenne: float | None) -> str:
     """Mention correspondant à une moyenne sur 20."""
     if moyenne is None:
         return "—"
-    if moyenne >= 16:
+    if moyenne > 16:
         return "Très bien"
     if moyenne >= 14:
         return "Bien"
