@@ -1,0 +1,26 @@
+:root { --ink:#1b2333; --muted:#6b7280; --line:#e5e7eb; --bg:#f4f6fb; --accent:#4f46e5; --ok:#15803d; --ko:#b91c1c; }
+* { box-sizing: border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+header { display:flex; justify-content:space-between; align-items:center; padding:20px 36px;
+         background:linear-gradient(120deg,#312e81,#4f46e5); color:#fff; }
+header h1 { margin:0; font-size:22px; }
+header p { margin:3px 0 0; font-size:13px; opacity:.8; }
+.version { background:rgba(255,255,255,.15); padding:6px 14px; border-radius:999px; font-size:13px; font-weight:600; }
+main { max-width:1150px; margin:0 auto; padding:24px 36px 48px; display:flex; flex-direction:column; gap:20px; }
+.grid { display:grid; grid-template-columns:320px 1fr; gap:20px; align-items:start; }
+.card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:20px; }
+.card h2 { margin:0 0 14px; font-size:17px; }
+label { display:flex; flex-direction:column; gap:5px; font-size:13px; color:var(--muted); margin-bottom:12px; }
+input { padding:9px 11px; border:1px solid var(--line); border-radius:8px; font-size:14px; width:100%; min-width:0; }
+.row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+button { background:var(--accent); color:#fff; border:none; border-radius:8px; padding:9px 18px; font-size:14px; font-weight:600; cursor:pointer; }
+button.danger { background:transparent; color:var(--ko); border:1px solid #f3c4c4; padding:5px 10px; font-size:12px; }
+table { width:100%; border-collapse:collapse; font-size:14px; }
+th { text-align:left; font-size:12px; text-transform:uppercase; letter-spacing:.4px; color:var(--muted); }
+th, td { padding:10px 8px; border-bottom:1px solid var(--line); }
+td form { margin:0; }
+.strong { font-weight:600; } .muted { color:var(--muted); } .right { text-align:right; } .empty { color:var(--muted); text-align:center; }
+.badge { padding:3px 10px; border-radius:999px; font-size:12px; font-weight:600; }
+.badge.ok { background:#e6f4ea; color:var(--ok); } .badge.ko { background:#fdecec; color:var(--ko); }
+.alert { background:#fdecec; color:var(--ko); border:1px solid #f3c4c4; padding:12px 16px; border-radius:10px; }
+@media (max-width:900px) { .grid { grid-template-columns:1fr; } }
