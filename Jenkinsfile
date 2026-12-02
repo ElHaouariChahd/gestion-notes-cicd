@@ -81,8 +81,8 @@ pipeline {
                         export DOCKER_CONFIG="$WORKSPACE/.docker"
                         mkdir -p "$DOCKER_CONFIG" && echo '{}' > "$DOCKER_CONFIG/config.json"
                         echo "$DH_TOKEN" | docker login -u "$DH_USER" --password-stdin
-                        docker push ${IMAGE_NAME}:${IMAGE_TAG}
-                        docker push ${IMAGE_NAME}:latest
+                        docker push -q ${IMAGE_NAME}:${IMAGE_TAG}
+                        docker push -q ${IMAGE_NAME}:latest
                         docker logout
                     '''
                 }
@@ -96,7 +96,7 @@ pipeline {
                     docker rm -f ${CONTAINER_NAME} 2>/dev/null || true
                     docker rmi ${IMAGE_NAME}:${IMAGE_TAG} ${IMAGE_NAME}:latest 2>/dev/null || true
                     export DOCKER_CONFIG="$WORKSPACE/.docker"
-                    docker pull ${IMAGE_NAME}:${IMAGE_TAG}
+                    docker pull -q ${IMAGE_NAME}:${IMAGE_TAG}
                     docker image inspect ${IMAGE_NAME}:${IMAGE_TAG} --format 'Image {{index .RepoDigests 0}}'
                 '''
             }
